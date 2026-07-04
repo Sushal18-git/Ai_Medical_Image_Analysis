@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient History — AI Medical Image Analysis</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">SEGMENT<span class="brand-accent">/DX</span></span>
+  </div>
+  <nav class="topnav">
+    <a href="/">Console</a>
+    <a href="/history" class="active">Patient History</a>
+  </nav>
+</header>
+
+<main class="layout layout-single">
+  <section class="panel history-panel">
+    <h1 class="panel-title">03 / Study Log</h1>
+    <p class="panel-sub">Every segmentation run this session, most recent first.</p>
+
+    <table class="history-table" id="historyTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Patient</th>
+          <th>ID</th>
+          <th>Timestamp</th>
+          <th>Method</th>
+          <th>Dice</th>
+          <th>Preview</th>
+          <th>Files</th>
+        </tr>
+      </thead>
+      <tbody id="historyBody">
+        <tr><td colspan="8" class="empty-row">Loading study log…</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

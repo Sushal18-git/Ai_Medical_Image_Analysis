@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Segmentation Console — AI Medical Image Analysis</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">SEGMENT<span class="brand-accent">/DX</span></span>
+  </div>
+  <nav class="topnav">
+    <a href="/" class="active">Console</a>
+    <a href="/history">Patient History</a>
+  </nav>
+  <div class="status-chip" id="modelStatus">
+    <span class="dot"></span> checking model…
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ============ LEFT: intake panel ============ -->
+  <section class="panel intake">
+    <h1 class="panel-title">01 / Study Intake</h1>
+    <p class="panel-sub">Upload a CT or MRI slice for automated organ / tumor segmentation.</p>
+
+    <form id="segForm">
+      <div class="field-row">
+        <label for="patientName">Patient name</label>
+        <input type="text" id="patientName" name="patient_name" placeholder="e.g. J. Rao" autocomplete="off">
+      </div>
+      <div class="field-row">
+        <label for="patientId">Patient / accession ID</label>
+        <input type="text" id="patientId" name="patient_id" placeholder="e.g. PT-00231" autocomplete="off">
+      </div>
+
+      <div class="field-row">
+        <label for="ctFile">CT / MRI image <span class="req">required</span></label>
+        <div class="dropzone" id="ctDropzone">
+          <input type="file" id="ctFile" name="ct_image" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff" required>
+          <span class="dz-label" id="ctFileLabel">Drop image or click to browse</span>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label for="gtFile">Ground-truth mask <span class="opt">optional — enables Dice score</span></label>
+        <div class="dropzone dropzone-sm" id="gtDropzone">
+          <input type="file" id="gtFile" name="gt_mask" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff">
+          <span class="dz-label" id="gtFileLabel">Drop mask or click to browse</span>
+        </div>
+      </div>
+
+      <button type="submit" class="run-btn" id="runBtn">
+        <span class="run-btn-label">Run segmentation</span>
+        <span class="run-btn-spinner" hidden></span>
+      </button>
+      <p class="error-line" id="errorLine" hidden></p>
+    </form>
+
+    <div class="legend">
+      <div class="legend-row"><span class="swatch swatch-mask"></span> Predicted region</div>
+      <div class="legend-row"><span class="swatch swatch-outline"></span> Segmentation boundary</div>
+    </div>
+  </section>
+
+  <!-- ============ RIGHT: viewer ============ -->
+  <section class="panel viewer">
+    <h1 class="panel-title">02 / Comparative Viewer</h1>
+
+    <div class="viewport-grid" id="viewportGrid">
+      <div class="frame">
+        <div class="frame-label">ORIGINAL</div>
+        <div class="reticle tl"></div><div class="reticle tr"></div>
+        <div class="reticle bl"></div><div class="reticle br"></div>
+        <div class="frame-body">
+          <img id="originalImg" alt="Original scan will appear here">
+          <div class="frame-placeholder" id="originalPlaceholder">No study loaded</div>
+        </div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SEGMENTED<span class="frame-label-sep">·</span><span id="methodTag">—</span></div>
+        <div class="reticle tl"></div><div class="reticle tr"></div>
+        <div class="reticle bl"></div><div class="reticle br"></div>
+        <div class="frame-body">
+          <img id="overlayImg" alt="Segmentation overlay will appear here">
+          <div class="frame-placeholder" id="overlayPlaceholder">Awaiting inference</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="hud-metric">
+        <span class="hud-key">DICE</span>
+        <span class="hud-val" id="diceVal">—</span>
+      </div>
+      <div class="hud-metric">
+        <span class="hud-key">PATIENT</span>
+        <span class="hud-val" id="hudPatient">—</span>
+      </div>
+      <div class="hud-metric">
+        <span class="hud-key">RECORD</span>
+        <span class="hud-val" id="hudRecord">—</span>
+      </div>
+      <div class="hud-downloads" id="hudDownloads" hidden>
+        <a id="dlOriginal" href="#" download>Original</a>
+        <a id="dlMask" href="#" download>Mask</a>
+        <a id="dlOverlay" href="#" download>Overlay</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
